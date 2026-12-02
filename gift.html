@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mediccon Secret Santa 2026 — Gift Tag Reveal</title>
+  <style>
+    :root {
+      --evergreen: #183529;
+      --pine-deep: #0E241B;
+      --cranberry: #A6292B;
+      --gold: #D4AF37;
+      --ivory: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --ink: #17201C;
+      --muted: #55635D;
+      --border: #D9CFC1;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 82% 14%, rgba(166, 41, 43, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 75% 88%, rgba(24, 53, 41, 0.12) 0%, transparent 50%);
+    }
+
+    .garland-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(14, 36, 27, 0.92) 0%, rgba(14, 36, 27, 0) 100%);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .bulb.b-gold { background: #F5C542; box-shadow: 0 0 8px rgba(245, 197, 66, 0.85); }
+    .bulb.b-red { background: #E13C3F; box-shadow: 0 0 8px rgba(225, 60, 63, 0.85); animation-delay: 0.55s; }
+    .bulb.b-green { background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85); animation-delay: 1.1s; }
+    .bulb.b-snow { background: #FFFDF7; box-shadow: 0 0 7px rgba(255, 253, 247, 0.9); animation-delay: 1.6s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 40px 16px 32px;
+    }
+
+    .gift-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 2px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 14px 32px rgba(14, 36, 27, 0.14);
+      text-align: center;
+    }
+
+    .ribbon {
+      height: 6px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--cranberry),
+        var(--cranberry) 10px,
+        var(--gold) 10px,
+        var(--gold) 18px,
+        var(--evergreen) 18px,
+        var(--evergreen) 28px
+      );
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--evergreen);
+    }
+
+    .spotlight {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--evergreen) 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 16px;
+    }
+
+    .kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #FDE68A;
+      margin-bottom: 8px;
+    }
+
+    .receiver-name {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .dept-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #E2EFE8;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .from-line {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--cranberry);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: #F4EFE6;
+      color: var(--pine-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .loading-text,
+    .error-text {
+      margin: 8px 0 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .error-text {
+      color: #991B1B;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="garland-bar" aria-hidden="true">
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+    <span class="bulb b-green"></span>
+    <span class="bulb b-snow"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+    <span class="bulb b-green"></span>
+    <span class="bulb b-snow"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+  </div>
+
+  <main class="wrap">
+    <section id="gift-loading" class="gift-card">
+      <div class="ribbon" aria-hidden="true"></div>
+      <h1 class="brand">🎄 Mediccon Secret Santa 2026</h1>
+      <p class="loading-text">🎁 Unwrapping Gift Tag...</p>
+    </section>
+
+    <section id="gift-card" class="gift-card hidden" aria-live="polite">
+      <div class="ribbon" aria-hidden="true"></div>
+      <h1 class="brand">🎄 Mediccon Secret Santa 2026</h1>
+      <div class="spotlight">
+        <div class="kicker">🎁 This Gift Is For</div>
+        <h2 id="gift-receiver-name" class="receiver-name"></h2>
+        <span id="gift-receiver-dept" class="dept-pill"></span>
+      </div>
+      <p class="from-line">🎅 FROM: Your Secret Santa 🤫</p>
+      <div id="gift-tag-code" class="tag-pill"></div>
+    </section>
+
+    <section id="gift-error" class="gift-card hidden" aria-live="polite">
+      <div class="ribbon" aria-hidden="true"></div>
+      <h1 class="brand">🎄 Mediccon Secret Santa 2026</h1>
+      <p id="gift-error-msg" class="error-text">Gift tag code not found.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = 'https://wrnvswiwpalyoeqaolwt.supabase.co/functions/v1';
+
+      async function loadGiftTag() {
+        const loadingEl = document.getElementById('gift-loading');
+        const cardEl = document.getElementById('gift-card');
+        const errorEl = document.getElementById('gift-error');
+        const errMsgEl = document.getElementById('gift-error-msg');
+
+        let code = '';
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          code = String(params.get('code') || '').trim().toUpperCase();
+        } catch {
+          code = '';
+        }
+
+        if (!code) {
+          loadingEl.classList.add('hidden');
+          errMsgEl.textContent = 'No gift tag code found in this link.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+
+        try {
+          const res = await fetch(API_BASE + '/draw?giftCode=' + encodeURIComponent(code), { method: 'GET' });
+          const data = await res.json();
+          if (!res.ok || !data || !data.ok) {
+            loadingEl.classList.add('hidden');
+            errMsgEl.textContent = (data && data.error) || 'Gift tag code not found.';
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          document.getElementById('gift-receiver-name').textContent = data.receiverName;
+          document.getElementById('gift-receiver-dept').textContent = data.receiverDept;
+          document.getElementById('gift-tag-code').textContent = 'Tag: ' + data.giftCode;
+
+          loadingEl.classList.add('hidden');
+          cardEl.classList.remove('hidden');
+        } catch {
+          loadingEl.classList.add('hidden');
+          errMsgEl.textContent = 'Could not load gift tag right now. Please try scanning again.';
+          errorEl.classList.remove('hidden');
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadGiftTag);
+      } else {
+        loadGiftTag();
+      }
+    })();
+  </script>
+</body>
+</html>

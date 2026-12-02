@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Mediccon Secret Santa 2026 — Anonymous Raffle Draw</title>
+  <style>
+    :root {
+      --evergreen: #183529;
+      --pine-deep: #0E241B;
+      --cranberry: #A6292B;
+      --cranberry-dark: #881F21;
+      --gold: #D4AF37;
+      --ivory: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --ink: #17201C;
+      --muted: #55635D;
+      --border: #D9CFC1;
+      --emerald: #047857;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(166, 41, 43, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 80% 90%, rgba(24, 53, 41, 0.10) 0%, transparent 50%);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    .garland-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: linear-gradient(180deg, rgba(14, 36, 27, 0.92) 0%, rgba(14, 36, 27, 0) 100%);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 10px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      animation: twinkle 2.2s infinite ease-in-out alternate;
+    }
+
+    .bulb.b-gold { background: #F5C542; box-shadow: 0 0 8px rgba(245, 197, 66, 0.85); }
+    .bulb.b-red { background: #E13C3F; box-shadow: 0 0 8px rgba(225, 60, 63, 0.85); animation-delay: 0.55s; }
+    .bulb.b-green { background: #34D399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85); animation-delay: 1.1s; }
+    .bulb.b-snow { background: #FFFDF7; box-shadow: 0 0 7px rgba(255, 253, 247, 0.9); animation-delay: 1.6s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb { animation: none; opacity: 0.95; }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 26px 14px calc(32px + env(safe-area-inset-bottom));
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--evergreen) 58%, #214B3A 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px 18px 18px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 12px 28px rgba(14, 36, 27, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .hero-ribbon {
+      height: 5px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--cranberry),
+        var(--cranberry) 10px,
+        var(--gold) 10px,
+        var(--gold) 18px,
+        #1F513B 18px,
+        #1F513B 28px
+      );
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .budget-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      color: #FDE68A;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(52, 211, 153, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #D1FAE5;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .privacy-note {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: #E2EFE8;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 10px 24px rgba(24, 53, 41, 0.08);
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--evergreen);
+      margin-bottom: 6px;
+    }
+
+    .field-sub {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    input[type="search"],
+    input[type="text"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.4;
+      color: var(--ink);
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23183529' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 38px;
+      min-height: 48px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--evergreen);
+      box-shadow: 0 0 0 3px rgba(24, 53, 41, 0.14);
+    }
+
+    .search-input {
+      margin-bottom: 8px;
+      background-color: #FCFBF8;
+    }
+
+    .error-banner {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #991B1B;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .warn-banner {
+      background: #FFFBEB;
+      border: 1px solid #FCD34D;
+      color: #92400E;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      transition: transform 0.1s ease, background-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cranberry) 0%, var(--cranberry-dark) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(166, 41, 43, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--evergreen);
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--evergreen);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Animated Raffle Spin Card */
+    .spin-box {
+      text-align: center;
+      padding: 14px 6px;
+    }
+
+    .spin-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cranberry);
+      margin-bottom: 10px;
+    }
+
+    .roulette-slot {
+      background: linear-gradient(135deg, var(--pine-deep), var(--evergreen));
+      color: #FDE68A;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 20px 14px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+    }
+
+    .spin-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #ECE6DA;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .spin-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cranberry), var(--gold), var(--emerald));
+      transition: width 0.12s linear;
+    }
+
+    .spin-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Reveal Card */
+    .receiver-box {
+      background: linear-gradient(135deg, var(--pine-deep) 0%, var(--evergreen) 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 14px;
+    }
+
+    .receiver-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FDE68A;
+      margin-bottom: 6px;
+    }
+
+    .receiver-name {
+      margin: 0 0 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.38rem;
+      line-height: 1.25;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .receiver-dept {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #E2EFE8;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .wishlist-box {
+      background: #FAF8F4;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .wishlist-heading {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--evergreen);
+    }
+
+    .wishlist-item {
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .wishlist-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .wishlist-key {
+      font-weight: 700;
+      color: var(--evergreen);
+    }
+
+    .wishlist-empty {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Printable QR Sticker Tag */
+    .gift-tag-card {
+      background: #FFFFFF;
+      border: 2.5px dashed var(--evergreen);
+      border-radius: 20px;
+      padding: 16px 14px;
+      text-align: center;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .tag-ribbon {
+      height: 5px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--cranberry),
+        var(--cranberry) 8px,
+        var(--gold) 8px,
+        var(--gold) 15px,
+        var(--evergreen) 15px,
+        var(--evergreen) 23px
+      );
+      margin-bottom: 12px;
+    }
+
+    .tag-title {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--evergreen);
+    }
+
+    .qr-img {
+      width: 210px;
+      height: 210px;
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 6px;
+      background: #FFFFFF;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .tag-code {
+      display: inline-block;
+      background: #F4EFE6;
+      color: var(--pine-deep);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .tag-hint {
+      margin: 0 0 4px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--cranberry);
+    }
+
+    .tag-from {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .footer-privacy {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 14px 4px 0;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: var(--pine-deep);
+      color: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .garland-bar,
+      .hero-banner,
+      #form-card,
+      #spin-card,
+      #warn-once-banner,
+      #receiver-box,
+      #wishlist-box,
+      .action-stack,
+      .footer-privacy,
+      .toast {
+        display: none !important;
+      }
+      .app-wrap {
+        max-width: 360px;
+        padding: 0;
+        margin: 20px auto;
+      }
+      #reveal-card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .gift-tag-card {
+        border: 3px dashed #183529;
+        margin: 0;
+        padding: 20px;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="garland-bar" aria-hidden="true">
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+    <span class="bulb b-green"></span>
+    <span class="bulb b-snow"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+    <span class="bulb b-green"></span>
+    <span class="bulb b-snow"></span>
+    <span class="bulb b-gold"></span>
+    <span class="bulb b-red"></span>
+  </div>
+
+  <main class="app-wrap">
+    <header class="hero-banner">
+      <div class="hero-ribbon" aria-hidden="true"></div>
+      <h1 class="hero-title">🎅 Mediccon Secret Santa 2026 — Raffle Draw</h1>
+      <div class="pill-row">
+        <span class="budget-pill">🎁 Budget: LKR 1,500 – 2,000</span>
+        <span id="draw-status-pill" class="status-pill hidden">🎟️ 0 / 63 Draws Completed</span>
+      </div>
+      <p class="privacy-note">
+        🔒 One chance per person! Verify your name to spin the anonymous raffle draw and get your printable QR gift tag.
+      </p>
+    </header>
+
+    <!-- CARD 1: DRAW ENTRY FORM -->
+    <section id="form-card" class="card">
+      <form id="form-raffle-draw" novalidate>
+        <div class="field-group">
+          <label for="emp-search" class="field-label">1. Your Name</label>
+          <input
+            id="emp-search"
+            type="search"
+            class="search-input"
+            autocomplete="off"
+            placeholder="🔍 Type your name to search..."
+          />
+          <select id="emp-select" required aria-label="Select your name">
+            <option value="">Loading colleague list...</option>
+          </select>
+          <span class="field-sub">Pick your name from the list. Each colleague gets only one draw.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="emp-verify" class="field-label">
+            2. Verify Your Identity (Employee ID or Last 4 Digits of Phone)
+          </label>
+          <input
+            id="emp-verify"
+            type="text"
+            autocomplete="off"
+            required
+            placeholder="e.g., E9265 or 7388"
+          />
+          <span class="field-sub">Protects your one-time chance so nobody else can draw under your name.</span>
+        </div>
+
+        <div id="form-error" class="error-banner hidden" role="alert"></div>
+
+        <button type="submit" id="btn-spin-draw" class="btn btn-primary">
+          🎲 Spin Anonymous Raffle Draw
+        </button>
+      </form>
+    </section>
+
+    <!-- CARD 2: ANIMATED RAFFLE SHUFFLE -->
+    <section id="spin-card" class="card hidden" aria-live="polite">
+      <div class="spin-box">
+        <div class="spin-kicker">🎄 Shuffling Secret Santa Hat...</div>
+        <div id="roulette-name" class="roulette-slot">Shuffling...</div>
+        <div class="spin-progress-track">
+          <div id="spin-progress-bar" class="spin-progress-bar"></div>
+        </div>
+        <p class="spin-sub">Finding your Secret Santa match &amp; generating your gift QR tag...</p>
+      </div>
+    </section>
+
+    <!-- CARD 3: ONE-TIME MATCH REVEAL + WISHLIST + QR STICKER -->
+    <section id="reveal-card" class="card hidden" aria-live="polite">
+      <div id="warn-once-banner" class="warn-banner">
+        ⚠️ One-Time Reveal — Save or print your QR Gift Tag now before closing this page! You cannot draw again.
+      </div>
+
+      <div id="receiver-box" class="receiver-box">
+        <div class="receiver-kicker">🎁 You Are Secret Santa For:</div>
+        <h2 id="reveal-receiver-name" class="receiver-name"></h2>
+        <span id="reveal-receiver-dept" class="receiver-dept"></span>
+      </div>
+
+      <div id="wishlist-box" class="wishlist-box">
+        <h3 class="wishlist-heading">📝 Their Gift Wishlist</h3>
+        <div id="wishlist-content"></div>
+      </div>
+
+      <div id="printable-tag" class="gift-tag-card">
+        <div class="tag-ribbon" aria-hidden="true"></div>
+        <h3 class="tag-title">🎄 Mediccon Secret Santa 2026</h3>
+        <img id="qr-tag-img" class="qr-img" alt="Secret Santa Gift Tag QR Code" />
+        <div id="qr-tag-code" class="tag-code">Tag: —</div>
+        <p class="tag-hint">Scan QR to reveal who this gift is for! 🎁</p>
+        <p class="tag-from">From: Your Secret Santa 🤫</p>
+      </div>
+
+      <div class="action-stack">
+        <button type="button" id="btn-download-tag" class="btn btn-secondary">
+          📥 Download Gift Tag (PNG)
+        </button>
+        <button type="button" id="btn-print-tag" class="btn btn-outline">
+          🖨️ Print Gift Tag
+        </button>
+      </div>
+    </section>
+
+    <p class="footer-privacy">
+      🤫 Keep your match secret! Stick the QR tag on your wrapped gift so only scanning it reveals the recipient.
+    </p>
+  </main>
+
+  <div id="draw-toast" class="toast hidden" role="status"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const API_BASE = 'https://wrnvswiwpalyoeqaolwt.supabase.co/functions/v1';
+      let activeTeam = [];
+      const claimedSet = new Set();
+      let currentDrawResult = null;
+      let toastTimer = null;
+
+      function parseUrlEmpId() {
+        try {
+          const params = new URLSearchParams(window.location.search || '');
+          return String(params.get('id') || params.get('emp') || '').trim();
+        } catch {
+          return '';
+        }
+      }
+
+      const preselectIdParam = parseUrlEmpId();
+
+      function showToast(msg) {
+        const el = document.getElementById('draw-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      function populateEmployeeSelect(filterText, preselectId) {
+        const sel = document.getElementById('emp-select');
+        if (!sel) return;
+        const q = String(filterText || '').trim().toLowerCase();
+        const prevVal = preselectId || sel.value || '';
+
+        const matches = activeTeam.filter(function (m) {
+          if (!q) return true;
+          return (
+            m.name.toLowerCase().indexOf(q) !== -1 ||
+            m.role.toLowerCase().indexOf(q) !== -1 ||
+            m.id.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+        sel.innerHTML = '';
+        if (matches.length === 0) {
+          const emptyOpt = document.createElement('option');
+          emptyOpt.value = '';
+          emptyOpt.textContent = activeTeam.length === 0
+            ? 'Loading colleague list...'
+            : 'No colleague matched — clear search';
+          sel.appendChild(emptyOpt);
+          return;
+        }
+
+        if (matches.length !== 1) {
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = q
+            ? ('Select from ' + matches.length + ' matching colleagues...')
+            : 'Choose your name...';
+          sel.appendChild(defOpt);
+        }
+
+        matches.forEach(function (m) {
+          const opt = document.createElement('option');
+          const alreadyDrawn = claimedSet.has(m.id);
+          opt.value = m.id;
+          opt.disabled = alreadyDrawn;
+          opt.textContent = m.name + ' (' + m.role + ')' + (alreadyDrawn ? ' — ✓ Already Drawn' : '');
+          if (!alreadyDrawn && (matches.length === 1 || (prevVal && m.id.toUpperCase() === prevVal.toUpperCase()))) {
+            opt.selected = true;
+          }
+          sel.appendChild(opt);
+        });
+      }
+
+      async function refreshDrawStatus() {
+        try {
+          const res = await fetch(API_BASE + '/draw?mode=status', { method: 'GET' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !data.ok) return;
+
+          claimedSet.clear();
+          if (Array.isArray(data.claimedIds)) {
+            data.claimedIds.forEach(function (id) { claimedSet.add(id); });
+          }
+          if (Array.isArray(data.members) && data.members.length > 0) {
+            activeTeam = data.members;
+          }
+
+          const pill = document.getElementById('draw-status-pill');
+          if (pill) {
+            pill.textContent = '🎟️ ' + Number(data.claimedCount || 0) + ' / ' + Number(data.total || activeTeam.length) + ' Draws Completed';
+            pill.classList.remove('hidden');
+          }
+
+          populateEmployeeSelect(
+            document.getElementById('emp-search').value,
+            document.getElementById('emp-select').value || preselectIdParam
+          );
+
+          if (preselectIdParam && claimedSet.has(preselectIdParam)) {
+            const formCard = document.getElementById('form-card');
+            const errEl = document.getElementById('form-error');
+            if (formCard && !formCard.classList.contains('hidden') && errEl) {
+              errEl.textContent = 'You have already used your one raffle chance! Each employee can only draw once.';
+              errEl.classList.remove('hidden');
+            }
+          }
+        } catch {
+          // Ignore transient status fetch error
+        }
+      }
+
+      function runRouletteAnimation(receiverName) {
+        return new Promise(function (resolve) {
+          document.getElementById('form-card').classList.add('hidden');
+          document.getElementById('spin-card').classList.remove('hidden');
+          if (typeof window.scrollTo === 'function') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+
+          const slotEl = document.getElementById('roulette-name');
+          const barEl = document.getElementById('spin-progress-bar');
+          const pool = activeTeam.length > 0
+            ? activeTeam.map(function (m) { return m.name; })
+            : [receiverName];
+
+          const totalSteps = 22;
+          let step = 0;
+
+          function tick() {
+            step++;
+            const pct = Math.min(100, Math.round((step / totalSteps) * 100));
+            barEl.style.width = pct + '%';
+
+            if (step >= totalSteps) {
+              slotEl.textContent = receiverName;
+              setTimeout(resolve, 420);
+              return;
+            }
+
+            const idx = Math.floor(Math.random() * pool.length);
+            slotEl.textContent = pool[idx];
+            const delay = step < 12 ? 75 : step < 18 ? 115 : 175;
+            setTimeout(tick, delay);
+          }
+
+          tick();
+        });
+      }
+
+      function appendWishlistLine(container, label, value) {
+        if (!value) return;
+        const row = document.createElement('div');
+        row.className = 'wishlist-item';
+        const keySpan = document.createElement('span');
+        keySpan.className = 'wishlist-key';
+        keySpan.textContent = label + ': ';
+        const valSpan = document.createElement('span');
+        valSpan.textContent = value;
+        row.appendChild(keySpan);
+        row.appendChild(valSpan);
+        container.appendChild(row);
+      }
+
+      function renderRevealCard(result) {
+        currentDrawResult = result;
+        document.getElementById('reveal-receiver-name').textContent = result.receiver.name;
+        document.getElementById('reveal-receiver-dept').textContent = result.receiver.dept;
+
+        const wlEl = document.getElementById('wishlist-content');
+        wlEl.innerHTML = '';
+        const wl = result.wishlist || {};
+        if (wl.hasWishlist) {
+          appendWishlistLine(wlEl, '1st Wish', wl.wish1);
+          appendWishlistLine(wlEl, '2nd Wish', wl.wish2);
+          appendWishlistLine(wlEl, '3rd Wish', wl.wish3);
+          appendWishlistLine(wlEl, 'Likes', wl.likes);
+          appendWishlistLine(wlEl, 'Avoid / Allergies', wl.avoid);
+        } else {
+          const emptyP = document.createElement('p');
+          emptyP.className = 'wishlist-empty';
+          emptyP.textContent = 'No wishlist submitted yet — surprise them with something thoughtful within the LKR 1,500 – 2,000 budget!';
+          wlEl.appendChild(emptyP);
+        }
+
+        document.getElementById('qr-tag-img').src = result.qrDataUrl;
+        document.getElementById('qr-tag-code').textContent = 'Tag: ' + result.giftCode;
+
+        document.getElementById('spin-card').classList.add('hidden');
+        document.getElementById('reveal-card').classList.remove('hidden');
+        if (typeof window.scrollTo === 'function') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function downloadGiftTagPng(result) {
+        if (!result || !result.qrDataUrl) return;
+        const img = new Image();
+        img.onload = function () {
+          const W = 800;
+          const H = 1040;
+          const canvas = document.createElement('canvas');
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // Ivory background
+          ctx.fillStyle = '#FAF7F2';
+          ctx.fillRect(0, 0, W, H);
+
+          // Inner white sticker card
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(40, 40, W - 80, H - 80);
+
+          // Dashed evergreen border
+          ctx.save();
+          ctx.strokeStyle = '#183529';
+          ctx.lineWidth = 6;
+          ctx.setLineDash([18, 12]);
+          ctx.strokeRect(48, 48, W - 96, H - 96);
+          ctx.restore();
+
+          // Top festive bar
+          ctx.fillStyle = '#A6292B';
+          ctx.fillRect(80, 82, 210, 14);
+          ctx.fillStyle = '#D4AF37';
+          ctx.fillRect(295, 82, 210, 14);
+          ctx.fillStyle = '#183529';
+          ctx.fillRect(510, 82, 210, 14);
+
+          // Title
+          ctx.fillStyle = '#183529';
+          ctx.textAlign = 'center';
+          ctx.font = 'bold 38px Georgia, serif';
+          ctx.fillText('Mediccon Secret Santa 2026', W / 2, 165);
+
+          ctx.fillStyle = '#55635D';
+          ctx.font = 'bold 24px Arial, sans-serif';
+          ctx.fillText('OFFICIAL GIFT TAG', W / 2, 208);
+
+          // QR image frame
+          const qrSize = 480;
+          const qrX = (W - qrSize) / 2;
+          const qrY = 248;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(qrX - 14, qrY - 14, qrSize + 28, qrSize + 28);
+          ctx.strokeStyle = '#D9CFC1';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(qrX - 14, qrY - 14, qrSize + 28, qrSize + 28);
+          ctx.drawImage(img, qrX, qrY, qrSize, qrSize);
+
+          // Tag code pill
+          ctx.fillStyle = '#F4EFE6';
+          ctx.fillRect(190, 775, 420, 56);
+          ctx.strokeStyle = '#D9CFC1';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(190, 775, 420, 56);
+
+          ctx.fillStyle = '#0E241B';
+          ctx.font = 'bold 28px Consolas, monospace';
+          ctx.fillText('Tag: ' + result.giftCode, W / 2, 813);
+
+          // Scan hint
+          ctx.fillStyle = '#A6292B';
+          ctx.font = 'bold 28px Arial, sans-serif';
+          ctx.fillText('Scan QR to reveal who this gift is for!', W / 2, 892);
+
+          ctx.fillStyle = '#55635D';
+          ctx.font = '600 24px Arial, sans-serif';
+          ctx.fillText('From: Your Secret Santa', W / 2, 944);
+
+          const url = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'secret-santa-tag-' + result.giftCode + '.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Downloaded printable Gift Tag PNG!');
+        };
+        img.src = result.qrDataUrl;
+      }
+
+      function bootstrap() {
+        refreshDrawStatus();
+
+        document.getElementById('emp-search').addEventListener('input', function (e) {
+          populateEmployeeSelect(e.target.value, '');
+        });
+
+        document.getElementById('form-raffle-draw').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          const errEl = document.getElementById('form-error');
+          errEl.classList.add('hidden');
+
+          const empId = document.getElementById('emp-select').value;
+          const emp = activeTeam.find(function (m) { return m.id === empId; });
+          if (!emp) {
+            errEl.textContent = 'Please select your name first.';
+            errEl.classList.remove('hidden');
+            document.getElementById('emp-select').focus();
+            return;
+          }
+          if (claimedSet.has(emp.id)) {
+            errEl.textContent = 'You have already used your one raffle chance! Each employee can only draw once.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+
+          const verify = document.getElementById('emp-verify').value.trim();
+          if (!verify) {
+            errEl.textContent = 'Please enter your Employee ID (e.g. E9265) or the last 4 digits of your phone number.';
+            errEl.classList.remove('hidden');
+            document.getElementById('emp-verify').focus();
+            return;
+          }
+
+          const btn = document.getElementById('btn-spin-draw');
+          btn.disabled = true;
+          btn.textContent = '🔄 Verifying & Drawing...';
+
+          try {
+            const res = await fetch(API_BASE + '/draw', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ empId: emp.id, verify: verify })
+            });
+            let data = null;
+            try {
+              data = await res.json();
+            } catch {
+              data = null;
+            }
+
+            if (!res.ok || !data || !data.ok) {
+              if (res.status === 409 || (data && data.code === 'ALREADY_DRAWN')) {
+                claimedSet.add(emp.id);
+                refreshDrawStatus();
+              }
+              errEl.textContent = (data && data.error) || ('Draw failed (' + res.status + ').');
+              errEl.classList.remove('hidden');
+              return;
+            }
+
+            claimedSet.add(emp.id);
+            refreshDrawStatus();
+            await runRouletteAnimation(data.receiver.name);
+            renderRevealCard(data);
+          } catch {
+            errEl.textContent = 'Could not reach the Secret Santa draw server. Please check your connection and try again.';
+            errEl.classList.remove('hidden');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = '🎲 Spin Anonymous Raffle Draw';
+          }
+        });
+
+        document.getElementById('btn-download-tag').addEventListener('click', function () {
+          downloadGiftTagPng(currentDrawResult);
+        });
+
+        document.getElementById('btn-print-tag').addEventListener('click', function () {
+          window.print();
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bootstrap);
+      } else {
+        bootstrap();
+      }
+    })();
+  </script>
+</body>
+</html>
